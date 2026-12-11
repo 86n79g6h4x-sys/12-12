@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>12 12 Vibe ✨ | To Nour (Nona) ❤️</title>
+    <style>
+        /* =========================================================
+           1. CORE RESET & GEN-Z OBSIDIAN NEON PALETTE
+           Self-contained styling with zero external dependencies
+           ========================================================= */
+        :root {
+            --bg-obsidian: #08080b;
+            --neon-pink: #f43f5e;
+            --neon-magenta: #ec4899;
+            --neon-purple: #8b5cf6;
+            --rose-gold: #fda4af;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* =========================================================
+           2. AMBIENT FLOATING GLOWING BLOBS
+           ========================================================= */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: 0.48;
+            will-change: transform;
+        }
+
+        .blob-1 {
+            top: -12%;
+            left: -15%;
+            width: 70vw;
+            height: 70vw;
+            max-width: 520px;
+            max-height: 520px;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.6), transparent 70%);
+            animation: floatBlobA 12s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            bottom: -12%;
+            right: -15%;
+            width: 74vw;
+            height: 74vw;
+            max-width: 550px;
+            max-height: 550px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.6), transparent 70%);
+            animation: floatBlobB 14s ease-in-out infinite alternate;
+        }
+
+        .blob-3 {
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58vw;
+            height: 58vw;
+            max-width: 440px;
+            max-height: 440px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.28), transparent 70%);
+        }
+
+        @keyframes floatBlobA {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 45px) scale(1.12); }
+        }
+
+        @keyframes floatBlobB {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-40px, -35px) scale(1.1); }
+        }
+
+        /* Particle Canvas for Hearts & Lanterns */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* =========================================================
+           3. IPHONE-STYLE LOCKSCREEN VIEW
+           ========================================================= */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 36px 20px 30px;
+            background: radial-gradient(circle at top, rgba(32, 14, 38, 0.95), rgba(8, 8, 11, 0.99));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #lock-screen.unlocked {
+            opacity: 0;
+            transform: scale(1.04) translateY(-24px);
+            pointer-events: none;
+        }
+
+        .lock-top {
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .lock-icon-wrap {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(253, 164, 175, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 24px rgba(244, 63, 94, 0.32);
+        }
+
+        .lock-date {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--rose-gold);
+        }
+
+        .lock-time {
+            font-size: clamp(72px, 21vw, 96px);
+            font-weight: 800;
+            line-height: 1;
+            margin-top: 6px;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #ffffff 15%, #fda4af 55%, #c4b5fd 95%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 28px rgba(244, 63, 94, 0.45));
+        }
+
+        .lock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #fecdd3;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--neon-pink);
+            animation: pingDot 1.5s infinite;
+        }
+
+        @keyframes pingDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.65); opacity: 0.4; }
+        }
+
+        .notif-wrapper {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .notif-card {
+            background: rgba(28, 24, 38, 0.92);
+            border: 1px solid rgba(253, 164, 175, 0.42);
+            border-radius: 24px;
+            padding: 18px 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 34px rgba(236, 72, 153, 0.28);
+            animation: gentleVibe 3.4s ease-in-out infinite;
+        }
+
+        @keyframes gentleVibe {
+            0%, 80%, 100% { transform: translateY(0) scale(1); }
+            84% { transform: translateY(-4px) scale(1.015); }
+            88% { transform: translateY(-1px) scale(1.01); }
+            92% { transform: translateY(-3px) scale(1.012); }
+        }
+
+        .notif-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .notif-sender {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.45);
+        }
+
+        .sender-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .sender-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--rose-gold);
+        }
+
+        .notif-time-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.07);
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+
+        .notif-body {
+            font-size: 15px;
+            color: #f4f4f5;
+            font-weight: 500;
+            line-height: 1.55;
+        }
+
+        .notif-body strong {
+            color: #fda4af;
+            font-weight: 800;
+        }
+
+        .notif-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--rose-gold);
+        }
+
+        .lock-bottom {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .unlock-btn {
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 164, 175, 0.65);
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.92), rgba(139, 92, 246, 0.92));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            box-shadow: 0 0 28px rgba(244, 63, 94, 0.55);
+            animation: btnPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(244, 63, 94, 0.5); }
+            50% { transform: scale(1.025); box-shadow: 0 0 38px rgba(244, 63, 94, 0.85); }
+        }
+
+        .home-bar {
+            width: 120px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* =========================================================
+           4. MAIN BENTO GRID LAYOUT
+           ========================================================= */
+        #main-bento {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 24px 16px 64px;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #main-bento.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .bento-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .edition-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.42);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--rose-gold);
+            margin-bottom: 6px;
+        }
+
+        .main-title {
+            font-size: clamp(24px, 5.8vw, 33px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 10%, #fda4af 55%, #c4b5fd 95%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .from-pill {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(253, 164, 175, 0.32);
+            font-size: 12px;
+            font-weight: 700;
+            color: #fecdd3;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 680px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .col-span-full {
+                grid-column: span 2;
+            }
+        }
+
+        .glass-card {
+            background: linear-gradient(155deg, rgba(28, 22, 36, 0.92) 0%, rgba(14, 14, 20, 0.97) 100%);
+            border: 1px solid rgba(253, 164, 175, 0.25);
+            border-radius: 26px;
+            padding: 22px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Card 1: Continuous Single-Block Letter Card */
+        .letter-card {
+            border-color: rgba(244, 63, 94, 0.45);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 38px rgba(244, 63, 94, 0.18);
+            transform-style: preserve-3d;
+        }
+
+        .letter-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .meta-tag {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--rose-gold);
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .meta-clock {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        /* Single continuous text block without paragraph breaks or spacing */
+        .letter-continuous-text {
+            font-size: 15.5px;
+            line-height: 1.85;
+            color: #f4f4f5;
+            word-wrap: break-word;
+            margin: 0;
+            padding: 0;
+        }
+
+        @media (min-width: 640px) {
+            .letter-continuous-text {
+                font-size: 16.5px;
+            }
+        }
+
+        .letter-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .letter-footer strong {
+            color: var(--rose-gold);
+            font-size: 15px;
+        }
+
+        /* Card 2: 12:12 Make a Wish Card */
+        .card-kicker {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .wish-center {
+            text-align: center;
+            margin: 10px 0 18px;
+        }
+
+        .wish-clock {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #fff, #fda4af, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .wish-desc {
+            font-size: 12.5px;
+            color: #d4d4d8;
+            margin-top: 8px;
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(253, 164, 175, 0.45);
+            background: rgba(244, 63, 94, 0.16);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .secondary-btn:active {
+            transform: scale(0.95);
+            background: rgba(244, 63, 94, 0.32);
+        }
+
+        /* Card 3: Music Player Card */
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 20px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 6px;
+            border-radius: 99px;
+            background: linear-gradient(to top, var(--neon-pink), var(--neon-purple));
+            transition: height 0.2s ease;
+        }
+
+        .is-playing .eq-bar {
+            animation: eqJump 0.62s ease-in-out infinite alternate;
+        }
+        .is-playing .eq-bar:nth-child(2) { animation-delay: 0.14s; }
+        .is-playing .eq-bar:nth-child(3) { animation-delay: 0.28s; }
+        .is-playing .eq-bar:nth-child(4) { animation-delay: 0.09s; }
+        .is-playing .eq-bar:nth-child(5) { animation-delay: 0.22s; }
+
+        @keyframes eqJump {
+            0% { height: 5px; }
+            100% { height: 20px; }
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .album-art {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+        }
+
+        .album-art span:first-child {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .album-art span:last-child {
+            font-size: 9px;
+            font-weight: 800;
+            margin-top: 3px;
+            letter-spacing: 0.06em;
+        }
+
+        .track-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--rose-gold);
+            margin-top: 2px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+            border-radius: 999px;
+            transition: width 0.3s linear;
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .play-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffff;
+            color: #09090b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
+            transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .play-btn:active {
+            transform: scale(0.9);
+        }
+
+        .is-playing .play-btn {
+            background: var(--neon-pink);
+            color: #ffffff;
+        }
+
+        .music-hint {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Card 4: Love Counter Card (Strictly initialized at 0) */
+        .love-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 640px) {
+            .love-card {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .love-header-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .love-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .love-pill {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e4e4e7;
+            font-size: 12px;
+            font-weight: 800;
+            transition: all 0.25s ease;
+        }
+
+        .love-pill.active {
+            background: rgba(244, 63, 94, 0.22);
+            border-color: rgba(244, 63, 94, 0.55);
+            color: #fecdd3;
+            box-shadow: 0 0 16px rgba(244, 63, 94, 0.35);
+        }
+
+        .love-sub {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .primary-love-btn {
+            padding: 14px 26px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(244, 63, 94, 0.45);
+            transition: transform 0.14s ease;
+            flex-shrink: 0;
+        }
+
+        .primary-love-btn:active {
+            transform: scale(0.93);
+        }
+
+        /* Toast Notification */
+        #wish-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, -20px);
+            z-index: 70;
+            opacity: 0;
+            pointer-events: none;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: rgba(24, 24, 29, 0.96);
+            border: 1px solid rgba(253, 164, 175, 0.65);
+            box-shadow: 0 14px 35px rgba(244, 63, 94, 0.35);
+            font-size: 14px;
+            font-weight: 800;
+            color: #fecdd3;
+            white-space: nowrap;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        #wish-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glowing Blobs -->
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Particle FX Canvas -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Wish Toast Message -->
+    <div id="wish-toast">Omneytek weslet lel sama ✨❤️</div>
+
+    <!-- =========================================================
+         SCREEN 1: IPHONE-STYLE LOCKSCREEN VIEW
+         ========================================================= -->
+    <section id="lock-screen" role="button" tabindex="0" aria-label="Unlock 12 12 Surprise">
+        <div class="lock-top">
+            <div class="lock-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <div class="lock-date">12 12</div>
+            <div class="lock-time">12:12</div>
+            <div class="lock-badge">
+                <span class="pulse-dot"></span>
+                <span>FOR NOUR (NONA) ✨</span>
+            </div>
+        </div>
+
+        <div class="notif-wrapper">
+            <div class="notif-card">
+                <div class="notif-header">
+                    <div class="notif-sender">
+                        <div class="avatar-circle">Y❤️</div>
+                        <div>
+                            <span class="sender-name">Youssef ❤️</span>
+                            <span class="sender-sub">to Nour ✨</span>
+                        </div>
+                    </div>
+                    <span class="notif-time-tag">12:12</span>
+                </div>
+                <p class="notif-body">
+                    Ya Nour, aamltlk mofg2a soghyra keda 3ashan <strong>12 12 el sa3a 12:12</strong>.. gahza tshofyha? 👀✨
+                </p>
+                <div class="notif-footer">
+                    <span>Doosy fe ay makan 3ashan tefta7y</span>
+                    <span>→</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lock-bottom">
+            <button type="button" id="unlock-btn" class="unlock-btn">
+                Efta7y el mofg2a 🔓
+            </button>
+            <div class="home-bar"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: MAIN BENTO GRID VIEW
+         ========================================================= -->
+    <main id="main-bento">
+        <header class="bento-header">
+            <div>
+                <div class="edition-badge">12 12 • 12:12 SPECIAL EDITION</div>
+                <h1 class="main-title">Happy 12 12 ya Nona ✨</h1>
+            </div>
+            <div class="from-pill">From Youssef ❤️</div>
+        </header>
+
+        <div class="bento-grid">
+
+            <!-- CARD 1: Main Letter Card (One Continuous Block, Zero Slashes, Zero Spacing) -->
+            <article id="letter-card" class="glass-card letter-card col-span-full">
+                <div class="letter-meta">
+                    <span class="meta-tag">12:12 Heartfelt Letter 💌</span>
+                    <span class="meta-clock">12 12 • 12:12 AM</span>
+                </div>
+
+                <p class="letter-continuous-text">12 12 at exactly 12:12, w mesh 3ayez aseeb el lahza de t3dy men gheir ma a2ollek enty ad eh far2a ma3aya. Momken el arqam teb2a 3ady 3and ay had, bas bnsbaly leha ma3na latif, 3ashan fakarteny beeky w khaletny 3ayez aktblek kalam men alby. Ana mesh 3aref a2olak eh wala abda2 menen, bas ana 3aref en wogoodak fe hayaty ba2a leeh ta2seer mokhtalef. Enty men el nas elly dakhlo 7ayaty w khalony a7es b 7agat kteer, 7agat helwa w 7agat sa3b a3raf a3aber 3anha, bas el mohem enek ba2ety shakhs ma3ndesh este3dad akhsaro wala a3ady ayam men gheir ma atamen 3aleiky. Ana ba7eb tafaseelek, ba7eb tare2et kalamek, ba7eb lama te7kely 3an yomk, lama teb2y far7ana w lama teb2y metday2a, lama teb2y 3asabeya w lama teb2y hadya. Ba7eb a3raf el 7agat el soghayara elly bt7salek 7atta law enty shayfaha malhash ahameya. Ba7eb asma3ek w afham enty fakra fe eh, eh elly byfar7ek, eh elly bydaye2ek, w eh elly bet7awely tkhabeih wara el sokoot. W 3ayezek te3rafy enek mesh mo7taga teb2y perfect 3ashany, wala te7awely tghayary men nafsik 3ashan terdayeny. Ana 3ayez a3rafek enty, b kol tafaseelek, b 3eyobek abl mezaayek, b khofek abl shaga3tek, w b kol el 7agat elly enty momken mat7ebeesh tewaryha le ay 7ad. Mesh kol yom lazem teb2y a7san version men nafsik, w mesh kol marra lazem teb2y 2aweya. Fe ayam momken teb2y ta3bana, mot3asba, mesh 3ayza tetkalemy, w ana 3ayezak teb2y 3arfa en da kolo 3ady. Ana 3aref en el 7agat mesh dayman betb2a sahla, w enna momken netfahhem ghalat aw netdaye2 men ba3d, bas ana 3ayezna net3alem ne3mel eh lama da ye7sal. Mesh nebo3ed, mesh neseb el kalam yetkamel fe demaghna, w mesh nekhally ay maw2ef so8ayar yekbar benna. Ana 3ayez ab2a shakhs te2dary tetkalemy ma3ah b ra7tek, te2dary te2olely enek metday2a menny men gheir ma te5afy men reaction, w te2dary teb2y 3ala tabi3tek men gheir ma te7esy enek lazem te7sby kol kelma. W law fe 7aga wa3edak beha, fa ana 3ayez a3melha bel af3al mesh bel kalam bas. 3ayez a3raf a3mel mas7a le khofek, a3mel mas7a lel shak, w abny ma3aky 7aga feha aman w ra7a w so7ba 7elwa abl ay 7aga. Mesh mest3gel 7aga, wala 3ayez a7ot 3aleiky ay pressure. Kol 7aga le7azetha, w ana mosta3ed adyha wa2tha. Enty tstahly had yeshof gamalek 7atta fel ayam elly enty mesh shayfah feha, yeshaga3ek lama te7essy enek mesh kfaya, yeftekrek b 2eemtik lama el denya teday2ek, w yefdal y2olak en ta3abek w maghoodak mesh daye3. W ana nafsy ab2a el shakhs da fe 7ayatek, mesh 3ashan a2olak kalam 7elw, bas 3ashan ageeb da fe tasarofaty kol yom. Happy 12 12 ya Nona, w happy 12:12 ya a7la 7aga momken el sa3a tefakarni beha. ❤️ W nafsy lama neftaker el youm da ba3d fatra, neb2a 3andena 7agat kteer 7elwa ne7keha, de7kna 3ala 7agat malhash lazma, mokalmat tawela, details soghayara, w mawakef 3omrna ma kona netkhayal enha hatb2a memories. Nafsy nefdal net3alem ba3d, nefham ba3d aktar, w neb2a kol yom a2rab le ba3d men elly ablo. Ana mesh ba2olak en kol 7aga hatb2a perfect, bas ba2olak enny 3ayez ab2a 7ader w a7awel w asma3 w afham. W 3ayezek dayman tefdaly 3arfa en leeki makan gowa alby, makan mesh byet2as b yom 7elw wala maw2ef sa3b. I really hope that the next 12:12 finds us happier, closer, and with a thousand more memories to smile about. I love having you in my life, and I hope I keep giving you reasons to smile. ❤️</p>
+
+                <div class="letter-footer">
+                    <span>Always by your side ✨</span>
+                    <strong>Youssef ❤️</strong>
+                </div>
+            </article>
+
+            <!-- CARD 2: 12:12 Wish Card -->
+            <section class="glass-card">
+                <div class="card-kicker">
+                    <span>12:12 MAKE A WISH ✨</span>
+                    <span id="live-mini-clock" style="color:#fda4af;">12:12 ✨</span>
+                </div>
+
+                <div class="wish-center">
+                    <div class="wish-clock">12:12</div>
+                    <p class="wish-desc">Ghamady 3eneeky w etmany ay 7aga nafsek feeha 🌟</p>
+                </div>
+
+                <button type="button" id="wish-btn" class="secondary-btn">
+                    Etmany omneya ya Nona ✨
+                </button>
+            </section>
+
+            <!-- CARD 3: Music Player Card (Zero Slashes) -->
+            <section id="music-card" class="glass-card">
+                <div class="card-kicker">
+                    <span>NOUR'S AMBIENT VIBE 🎧</span>
+                    <div class="equalizer" aria-hidden="true">
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                    </div>
+                </div>
+
+                <div class="player-row">
+                    <div class="album-art">
+                        <span>🎶</span>
+                        <span>12:12</span>
+                    </div>
+
+                    <div class="track-meta">
+                        <div class="track-title">12:12 Special Vibe — For Nona 🎧</div>
+                        <div class="track-sub">Soft Piano & Warm Chimes ✨</div>
+                        <div class="progress-track">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <div class="time-row">
+                            <span id="time-display">0:00 • 3:45</span>
+                            <span>12 12</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="play-btn" class="play-btn" aria-label="Play or Pause Ambient Melody">
+                        <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p id="music-hint" class="music-hint">Doosy Play 3ashan tesma3y lahn hady w enty bet2ry ✨</p>
+            </section>
+
+            <!-- CARD 4: Love Counter Card (Strictly initialized at 0) -->
+            <section class="glass-card love-card col-span-full">
+                <div>
+                    <div class="love-header-row">
+                        <span class="love-title">Send Love Vibes 💖</span>
+                        <span id="love-pill" class="love-pill">Ba7ebek x0 🤍</span>
+                    </div>
+                    <p class="love-sub">El 3addad b zero delwa2ty.. kol dosa mennek hatzawedo w tettayar 2oloob ✨</p>
+                </div>
+
+                <button type="button" id="love-btn" class="primary-love-btn">
+                    Doosy hena ❤️
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            /* =========================================================
+               1. INSTANT LOCKSCREEN UNLOCK (CLICK & TOUCHSTART)
+               ========================================================= */
+            var lockScreen = document.getElementById('lock-screen');
+            var unlockBtn = document.getElementById('unlock-btn');
+            var mainBento = document.getElementById('main-bento');
+            var isUnlocked = false;
+
+            function unlockSurprise(e) {
+                if (e && e.cancelable && e.type === 'touchstart') {
+                    e.preventDefault();
+                }
+                if (isUnlocked) return;
+                isUnlocked = true;
+
+                lockScreen.classList.add('unlocked');
+                mainBento.style.display = 'block';
+
+                void mainBento.offsetWidth;
+                mainBento.classList.add('visible');
+
+                spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 34, 'hearts');
+                spawnLanterns(6);
+
+                setTimeout(function () {
+                    lockScreen.style.display = 'none';
+                }, 480);
+            }
+
+            lockScreen.addEventListener('touchstart', unlockSurprise, { passive: false });
+            lockScreen.addEventListener('click', unlockSurprise);
+            unlockBtn.addEventListener('touchstart', unlockSurprise, { passive: false });
+            unlockBtn.addEventListener('click', unlockSurprise);
+
+            /* =========================================================
+               2. SUBTLE 3D TILT ON MAIN LETTER CARD
+               ========================================================= */
+            var letterCard = document.getElementById('letter-card');
+            if (letterCard) {
+                letterCard.addEventListener('mousemove', function (e) {
+                    var rect = letterCard.getBoundingClientRect();
+                    var x = (e.clientX - rect.left) * (1 / rect.width) - 0.5;
+                    var y = (e.clientY - rect.top) * (1 / rect.height) - 0.5;
+                    letterCard.style.transform = 'perspective(1200px) rotateX(' + (-y * 2.4) + 'deg) rotateY(' + (x * 2.4) + 'deg)';
+                });
+
+                letterCard.addEventListener('mouseleave', function () {
+                    letterCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+                });
+
+                letterCard.addEventListener('touchmove', function (e) {
+                    if (!e.touches || !e.touches[0]) return;
+                    var rect = letterCard.getBoundingClientRect();
+                    var x = (e.touches[0].clientX - rect.left) * (1 / rect.width) - 0.5;
+                    var y = (e.touches[0].clientY - rect.top) * (1 / rect.height) - 0.5;
+                    letterCard.style.transform = 'perspective(1200px) rotateX(' + (-y * 1.5) + 'deg) rotateY(' + (x * 1.5) + 'deg)';
+                }, { passive: true });
+
+                letterCard.addEventListener('touchend', function () {
+                    letterCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+                }, { passive: true });
+            }
+
+            /* =========================================================
+               3. LIVE CLOCK BADGE UPDATE
+               ========================================================= */
+            function updateMiniClock() {
+                var now = new Date();
+                var h = now.getHours() % 12 || 12;
+                var m = now.getMinutes();
+                var mStr = m < 10 ? '0' + m : '' + m;
+                var el = document.getElementById('live-mini-clock');
+                if (el) {
+                    el.textContent = (h === 12 && m === 12) ? '12:12 NOW ✨' : h + ':' + mStr + ' • 12:12 ✨';
+                }
+            }
+            updateMiniClock();
+            setInterval(updateMiniClock, 15000);
+
+            /* =========================================================
+               4. CALM ROMANTIC AMBIENT PIANO SYNTH (WEB AUDIO API)
+               ========================================================= */
+            var audioCtx = null;
+            var isPlaying = false;
+            var chordTimer = null;
+            var progressTimer = null;
+            var elapsedSec = 0;
+            var totalSec = 225;
+            var chordIndex = 0;
+
+            var ambientChords = [
+                [349.23, 440.00, 523.25, 659.25],
+                [220.00, 329.63, 392.00, 523.25],
+                [293.66, 349.23, 440.00, 523.25],
+                [233.08, 349.23, 440.00, 587.33]
+            ];
+
+            function formatSeconds(s) {
+                var mins = Math.floor(s * 0.0166667);
+                var secs = s % 60;
+                return mins + ':' + (secs < 10 ? '0' : '') + secs;
+            }
+
+            function playSoftChord(freqs) {
+                if (!audioCtx) return;
+                try {
+                    var now = audioCtx.currentTime;
+                    for (var i = 0; i < freqs.length; i++) {
+                        (function (freq, idx) {
+                            var start = now + idx * 0.24;
+                            var osc = audioCtx.createOscillator();
+                            var gain = audioCtx.createGain();
+
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, start);
+
+                            gain.gain.setValueAtTime(0.0001, start);
+                            gain.gain.exponentialRampToValueAtTime(0.032, start + 0.18);
+                            gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.4);
+
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+
+                            osc.start(start);
+                            osc.stop(start + 2.5);
+                        })(freqs[i], i);
+                    }
+                } catch (err) {}
+            }
+
+            var playBtn = document.getElementById('play-btn');
+            var musicCard = document.getElementById('music-card');
+            var iconPlay = document.getElementById('icon-play');
+            var iconPause = document.getElementById('icon-pause');
+            var progressFill = document.getElementById('progress-fill');
+            var timeDisplay = document.getElementById('time-display');
+            var musicHint = document.getElementById('music-hint');
+
+            function toggleMusic() {
+                if (!isPlaying) {
+                    try {
+                        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass && !audioCtx) {
+                            audioCtx = new AudioContextClass();
+                        }
+                        if (audioCtx && audioCtx.state === 'suspended') {
+                            audioCtx.resume();
+                        }
+                    } catch (e) {}
+
+                    isPlaying = true;
+                    musicCard.classList.add('is-playing');
+                    iconPlay.style.display = 'none';
+                    iconPause.style.display = 'block';
+                    musicHint.textContent = 'Playing soft 12:12 ambient melody for Nona 🎶✨';
+
+                    playSoftChord(ambientChords[chordIndex % ambientChords.length]);
+                    chordIndex++;
+
+                    chordTimer = setInterval(function () {
+                        playSoftChord(ambientChords[chordIndex % ambientChords.length]);
+                        chordIndex++;
+                    }, 2600);
+
+                    progressTimer = setInterval(function () {
+                        elapsedSec = elapsedSec >= totalSec ? 0 : elapsedSec + 1;
+                        progressFill.style.width = ((elapsedSec * 100) * 0.004444) + '%';
+                        timeDisplay.textContent = formatSeconds(elapsedSec) + ' • 3:45';
+                    }, 1000);
+                } else {
+                    isPlaying = false;
+                    musicCard.classList.remove('is-playing');
+                    iconPlay.style.display = 'block';
+                    iconPause.style.display = 'none';
+                    musicHint.textContent = 'Paused • Doosy Play 3ashan tekmely ✨';
+                    clearInterval(chordTimer);
+                    clearInterval(progressTimer);
+                }
+            }
+
+            playBtn.addEventListener('click', toggleMusic);
+
+            /* =========================================================
+               5. WISH CARD & LOVE COUNTER (INITIALIZED AT 0)
+               ========================================================= */
+            var wishBtn = document.getElementById('wish-btn');
+            var wishToast = document.getElementById('wish-toast');
+            var toastTimeout = null;
+
+            wishBtn.addEventListener('click', function () {
+                var rect = wishBtn.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width * 0.5, rect.top, 26, 'wish');
+                spawnLanterns(9);
+
+                wishToast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(function () {
+                    wishToast.classList.remove('show');
+                }, 3200);
+            });
+
+            var loveBtn = document.getElementById('love-btn');
+            var lovePill = document.getElementById('love-pill');
+            var loveCount = 0;
+
+            loveBtn.addEventListener('click', function () {
+                loveCount++;
+                lovePill.textContent = 'Ba7ebek x' + loveCount + ' ❤️';
+                lovePill.classList.add('active');
+                var rect = loveBtn.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width * 0.5, rect.top, 28, 'hearts');
+            });
+
+            /* =========================================================
+               6. PARTICLE ANIMATION SYSTEM (HEARTS & LANTERNS)
+               ========================================================= */
+            var canvas = document.getElementById('fx-canvas');
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var lanterns = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function spawnBurst(x, y, count, mode) {
+                var heartSet = ['❤️', '💖', '💗', '💜', '✨'];
+                var wishSet = ['✨', '🌟', '💫', '💛', '🏮'];
+                var set = mode === 'wish' ? wishSet : heartSet;
+
+                for (var i = 0; i < count; i++) {
+                    var angle = Math.random() * Math.PI * 2;
+                    var speed = Math.random() * 5.5 + 2;
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 2.8,
+                        size: Math.random() * 12 + 14,
+                        emoji: set[Math.floor(Math.random() * set.length)],
+                        alpha: 1,
+                        gravity: 0.1
+                    });
+                }
+            }
+
+            function spawnLanterns(count) {
+                for (var i = 0; i < count; i++) {
+                    lanterns.push({
+                        x: Math.random() * canvas.width,
+                        y: canvas.height + 25 + Math.random() * 70,
+                        vy: -(Math.random() * 1.8 + 1.4),
+                        wobble: Math.random() * Math.PI * 2,
+                        size: Math.random() * 10 + 22,
+                        alpha: 1
+                    });
+                }
+            }
+
+            function renderLoop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (var i = particles.length - 1; i >= 0; i--) {
+                    var p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.98;
+                    p.alpha -= 0.016;
+
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.font = p.size + 'px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(p.emoji, p.x, p.y);
+                    ctx.restore();
+                }
+
+                for (var j = lanterns.length - 1; j >= 0; j--) {
+                    var l = lanterns[j];
+                    l.wobble += 0.04;
+                    l.x += Math.sin(l.wobble) * 0.6;
+                    l.y += l.vy;
+                    if (l.y < canvas.height * 0.25) {
+                        l.alpha -= 0.012;
+                    }
+
+                    if (l.alpha <= 0 || l.y < -40) {
+                        lanterns.splice(j, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, l.alpha);
+                    ctx.font = l.size + 'px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('🏮', l.x, l.y);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(renderLoop);
+            }
+
+            window.onload = function () {
+                renderLoop();
+            };
+        })();
+    </script>
+</body>
+</html>
